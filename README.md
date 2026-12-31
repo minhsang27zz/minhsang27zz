@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="Sample data. Commits 847, PRs 56, Issues 31, Stars 72, Repos 18, followers 42"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Sample data. Languages. Python 42%, JavaScript 26%, HTML 15%, CSS 10%, Shell 7%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img src="./profile/cards/stats-light.svg" width="49%" alt="Commits 11, PRs 0, Issues 0, Stars 0, Repos 2, followers 0"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img src="./profile/cards/languages-light.svg" width="49%" alt="Languages. JavaScript 76%, Python 19%, HTML 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="Sample data. 993 contributions. Current streak 8 days (Dec 24 – Dec 31). Longest 30 days (Jun 18 – Jul 17)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img src="./profile/cards/streak-light.svg" width="100%" alt="13 contributions. Current streak 1 days (Dec 31). Longest 1 days (May 15)."></picture>
 </p>
 
 <p align="center">
