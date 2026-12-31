@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg?v=ffc71c4d61b0"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg?v=350423521896"><img src="./profile/cards/stats-light.svg?v=350423521896" width="49%" alt="Commits 80, PRs 6, Issues 0, Stars 0, Repos 4, followers 0"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg?v=2831a2bbe7b4"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg?v=217d61506340"><img src="./profile/cards/languages-light.svg?v=217d61506340" width="49%" alt="Languages. Python 54%, TypeScript 26%, JavaScript 20%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg?v=871f207608ac"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg?v=2d3a080492f7"><img src="./profile/cards/stats-light.svg?v=2d3a080492f7" width="49%" alt="Commits 82, PRs 6, Issues 0, Stars 0, Repos 4, followers 0"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg?v=33504ed86566"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg?v=72487e1b1b83"><img src="./profile/cards/languages-light.svg?v=72487e1b1b83" width="49%" alt="Languages. Python 38%, TypeScript 34%, JavaScript 14%, Kotlin 8%, Other 6%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=6e04764ffb8b"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=8060060b89a2"><img src="./profile/cards/streak-light.svg?v=8060060b89a2" width="100%" alt="90 contributions. Current streak 1 days (Dec 31). Longest 2 days (Oct 21 – Oct 22)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=42f826493310"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=f0fa464ee64f"><img src="./profile/cards/streak-light.svg?v=f0fa464ee64f" width="100%" alt="92 contributions. Current streak 1 days (Dec 31). Longest 2 days (Oct 21 – Oct 22)."></picture>
 </p>
 
 <p align="center">
