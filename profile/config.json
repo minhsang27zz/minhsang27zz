@@ -41,11 +41,11 @@
       "tags": ["Scope", "WBS", "Budget"]
     },
     {
-      "kind": "private",
       "name": "Sports_Booking",
       "url": "https://github.com/minhsang27zz/Sports_Booking",
-      "description": "My sports booking project.",
-      "tags": ["Sports", "Booking"]
+      "description": "SPORTY lets players book courts and fields for five sports.",
+      "language": "Python",
+      "tags": ["React", "NestJS", "FastAPI"]
     }
   ],
   "links": {
