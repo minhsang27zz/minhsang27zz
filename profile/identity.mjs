@@ -126,21 +126,31 @@ export function header(theme, config, image) {
 export function about(theme, config) {
   const entries = config.about;
   const studies = [
-    ['Ngành', config.major, '000010000/001111100/111111111/001111101/010001001/011111001/001110000'],
+    ['Major', config.major, '000010000/001111100/111111111/001111101/010001001/011111001/001110000'],
     [
-      'Chuyên ngành',
+      'Specialization',
       config.specialization,
       '000001000/001001100/010010010/100010001/010010010/001100100/000100000',
     ],
   ].filter(([, value]) => value);
-  const offset = studies.length ? 108 : 0;
+  const offset = [0, 74, 108][studies.length];
   const { p, text, heading, svg } = panel(theme, 1280, 130 + offset + entries.length * 61);
   let body = heading('About me', branch) + text(1236, 62, '$ git log --graph', 23, p.dim, 'end');
   const birth = config.birthYear ? `Born in ${config.birthYear}` : '';
   if (birth) body += group(text(274, 62, '· ' + birth, 24, p.dim), 'show', 120);
-  if (studies.length) {
-    body += box(41, 189, 1198, 2, 0, p.border);
-    if (studies.length === 2) body += box(625, 99, 2, 63, 0, p.border);
+  if (studies.length) body += box(41, 81 + offset, 1198, 2, 0, p.border);
+  if (studies.length === 1) {
+    const [[label, value, icon]] = studies;
+    const valueX = 98 + (label.length + 3) * 15;
+    body += glyph(icon, 40, 96, 5, p.ink, 60);
+    body += group(
+      text(98, 123, label + ' ·', 25, p.dim) +
+        text(valueX, 124, value, fit(31, value, 1236 - valueX)),
+      'show',
+      150,
+    );
+  } else if (studies.length === 2) {
+    body += box(625, 99, 2, 63, 0, p.border);
     studies.forEach(([label, value, icon], i) => {
       const x = i ? 674 : 42;
       body += glyph(icon, x, 111, 6, p.ink, 60 + i * 140);
@@ -182,7 +192,7 @@ export function about(theme, config) {
   const summary = [
     'About me',
     birth,
-    ...studies.map(([label, value]) => label + ' ' + value),
+    ...studies.map(([label, value]) => label + ' · ' + value),
     ...entries.map((e) => `${e.message} (${e.date})`),
   ];
   return svg(summary.filter(Boolean).join('. '), body);

@@ -73,17 +73,20 @@ test('header draws name and birth year as separate layers and keeps the school i
 test('the academic fields can be shown together, individually or omitted', async () => {
   const cfg = {
     about: [{ message: 'Build a profile', date: '2026' }],
-    major: 'Công nghệ thông tin',
-    specialization: 'Công nghệ phần mềm',
+    major: 'Information Technology',
+    specialization: 'Software Engineering',
   };
   for (const theme of ['dark', 'light']) {
     const full = await about(theme, cfg);
-    const one = await about(theme, { ...cfg, specialization: '' });
+    const onlyMajor = await about(theme, { ...cfg, specialization: '' });
+    const onlySpecialization = await about(theme, { about: cfg.about, specialization: cfg.specialization });
     const none = await about(theme, { ...cfg, specialization: '', major: '' });
-    for (const xml of [full, one, none]) validateSVG(xml);
+    for (const xml of [full, onlyMajor, onlySpecialization, none]) validateSVG(xml);
     assert.ok(full.includes(cfg.major) && full.includes(cfg.specialization));
-    assert.ok(one.includes(cfg.major) && !one.includes('Chuyên ngành'));
-    assert.ok(!none.includes('Ngành'));
+    assert.ok(onlyMajor.includes(cfg.major) && !onlyMajor.includes('Specialization'));
+    assert.ok(onlySpecialization.includes('Specialization · Software Engineering'));
+    assert.doesNotMatch(onlySpecialization, /Information Technology|Major|Ngành|Chuyên ngành/);
+    assert.doesNotMatch(none, /Major|Specialization/);
   }
 });
 

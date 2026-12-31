@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark-9b739cac599d.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light-62b544ec5fc2.svg"><img src="./profile/cards/about-light-62b544ec5fc2.svg" width="100%" alt="About me. Born in 2005. Ngành Công nghệ thông tin. Chuyên ngành Công nghệ phần mềm. Build an animated GitHub profile (2026-12-31). Turn SVG squares into a pixel portrait (2026-12-31). Start bmtt-hutech-1903 in Python (2026-05-15). Join GitHub as @minhsang27zz (2025-10-02)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark-83d472728b09.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light-95ba034aa7e9.svg"><img src="./profile/cards/about-light-95ba034aa7e9.svg" width="100%" alt="About me. Born in 2005. Specialization · Software Engineering. Build an animated GitHub profile (2026-12-31). Turn SVG squares into a pixel portrait (2026-12-31). Start bmtt-hutech-1903 in Python (2026-05-15). Join GitHub as @minhsang27zz (2025-10-02)"></picture>
 </p>
 
 <p align="center">
