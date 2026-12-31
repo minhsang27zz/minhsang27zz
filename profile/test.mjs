@@ -23,7 +23,7 @@ test('all images are valid, self-contained and linked to the correct theme', asy
   for (const [index, item] of projects.entries()) {
     assert.ok(
       readme.includes(
-        `<a href="${item.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${index + 1}-dark.svg?v=`,
+        `<a href="${item.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${index + 1}-dark-`,
       ),
     );
   }
@@ -34,11 +34,10 @@ test('all images are valid, self-contained and linked to the correct theme', asy
     assert.match(xml, /animation:appear 12s/);
     assert.match(xml, /data:font\/woff2;base64,d09GMg/);
     assert.doesNotMatch(xml.replace(/<style>.*?<\/style>/s, ''), /\b(?:NaN|undefined|Infinity)\b/);
-    const theme = name.endsWith('-dark.svg') ? 'dark' : 'light';
+    const theme = name.includes('-dark-') ? 'dark' : 'light';
     const version = createHash('sha256').update(xml).digest('hex').slice(0, 12);
-    assert.ok(
-      readme.includes(`(prefers-color-scheme: ${theme})" srcset="./profile/cards/${name}?v=${version}"`),
-    );
+    assert.ok(name.endsWith(`-${version}.svg`));
+    assert.ok(readme.includes(`(prefers-color-scheme: ${theme})" srcset="./profile/cards/${name}"`));
     if (/^(stats|languages|streak)-/.test(name))
       assert.equal(xml.includes('Sample data'), Boolean(data.sample));
   }

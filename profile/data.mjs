@@ -74,7 +74,21 @@ export function sampleData() {
   };
 }
 
-export async function loadData(username) {
+// Recognize only generated images referenced by this checkout's README.
+export async function publishedCards() {
+  let readme;
+  try {
+    readme = await readFile(here('../README.md'), 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return new Map();
+    throw error;
+  }
+  const pattern =
+    /srcset="\.\/profile\/(cards\/((?:header|about|stack|stats|languages|streak|projects|project-[1-4]|link-[1-4]|footer)-(?:dark|light))(?:-[a-f0-9]{12})?\.svg)(?:\?v=[a-f0-9]{12})?"/g;
+  return new Map([...readme.matchAll(pattern)].map(([, path, key]) => [key, path]));
+}
+
+export async function loadData(username, previous) {
   try {
     const data = await readJSON('data/github.json');
     if (data.username !== username) throw Error('Re-run npm run fetch for the configured username.');
@@ -85,15 +99,17 @@ export async function loadData(username) {
   // A checkout contains the last published images but not the ignored API cache.
   // Keep those real charts during local edits when the owner hasn't changed.
   try {
-    const header = await readFile(here('cards/header-dark.svg'), 'utf8');
+    const paths = previous ?? (await publishedCards());
+    const readCard = (key) => readFile(here(paths.get(key) ?? `cards/${key}.svg`), 'utf8');
+    const header = await readCard('header-dark');
     if (!header.includes(`@${username} ·`)) return sampleData();
     const savedCards = new Map();
     for (const id of ['stats', 'languages', 'streak']) {
       for (const theme of ['dark', 'light']) {
-        const path = `cards/${id}-${theme}.svg`;
-        const xml = await readFile(here(path), 'utf8');
+        const key = `${id}-${theme}`;
+        const xml = await readCard(key);
         if (xml.includes('Sample data')) return sampleData();
-        savedCards.set(path, xml);
+        savedCards.set(key, xml);
       }
     }
     return { savedCards };

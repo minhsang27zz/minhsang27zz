@@ -1,13 +1,14 @@
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { here, loadData, readJSON, selectProjects } from './data.mjs';
+import { here, loadData, publishedCards, readJSON, selectProjects } from './data.mjs';
 import { portrait } from './pixels.mjs';
 import { esc, validateSVG } from './svg.mjs';
 import { header, about, stack, project, projectHeading, contacts, button, footer } from './identity.mjs';
 import { stats, languages, streak } from './metrics.mjs';
 
 const config = await readJSON('config.json');
-const data = await loadData(config.username),
+const previous = await publishedCards();
+const data = await loadData(config.username, previous),
   image = await portrait(config);
 const projects = selectProjects(config, data);
 const card = (id, draw, arg, url = null) => ({ id, url, render: (theme) => draw(theme, arg) });
@@ -38,13 +39,14 @@ const files = new Map();
 for (const c of rows.flat()) {
   c.sources = {};
   for (const theme of ['dark', 'light']) {
-    const path = `cards/${c.id}-${theme}.svg`;
-    const svg = data.savedCards?.get(path) ?? (await c.render(theme));
-    if (data.savedCards?.has(path)) validateSVG(svg);
+    const key = `${c.id}-${theme}`;
+    const svg = data.savedCards?.get(key) ?? (await c.render(theme));
+    if (data.savedCards?.has(key)) validateSVG(svg);
     c.alt = svg.match(/<title>(.*?)<\/title>/s)[1];
-    // Give changed images a fresh URL even if the browser cached the previous card.
+    // GitHub's raw image redirect strips query strings, so version the path itself.
     const version = createHash('sha256').update(svg).digest('hex').slice(0, 12);
-    c.sources[theme] = `./profile/${path}?v=${version}`;
+    const path = `cards/${key}-${version}.svg`;
+    c.sources[theme] = path;
     files.set(path, svg);
   }
 }
@@ -54,7 +56,7 @@ const readme = rows
     const items = row.map((c) =>
       link(
         c,
-        `<picture><source media="(prefers-color-scheme: dark)" srcset="${c.sources.dark}"><source media="(prefers-color-scheme: light)" srcset="${c.sources.light}"><img src="${c.sources.light}" width="${width}%" alt="${c.alt}"></picture>`,
+        `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/${c.sources.dark}"><source media="(prefers-color-scheme: light)" srcset="./profile/${c.sources.light}"><img src="./profile/${c.sources.light}" width="${width}%" alt="${c.alt}"></picture>`,
       ),
     );
     return '<p align="center">\n  ' + items.join('\n  ') + '\n</p>';
@@ -70,7 +72,7 @@ files.set(
 const section = (
   theme,
 ) => `<section class="${theme}" aria-label="${theme === 'dark' ? 'Giao diện tối' : 'Giao diện sáng'}"><div class="readme">
-${rows.map((row) => `<div class="row n${rowWidth(row) === 49 ? 2 : row.length}">${row.map((c) => link(c, `<img src="cards/${c.id}-${theme}.svg" alt="${c.alt}">`)).join('')}</div>`).join('\n')}
+${rows.map((row) => `<div class="row n${rowWidth(row) === 49 ? 2 : row.length}">${row.map((c) => link(c, `<img src="${c.sources[theme]}" alt="${c.alt}">`)).join('')}</div>`).join('\n')}
 </div></section>`;
 const template = await readFile(here('template.html'), 'utf8');
 files.set(
@@ -80,15 +82,12 @@ files.set(
     .replace('{{sections}}', () => section('dark') + section('light')),
 );
 for (const [path, contents] of files) await writeFile(here(path), contents);
-// Remove only obsolete generated project slots when the public list shrinks.
-for (const id of ['projects', 'project-1', 'project-2', 'project-3', 'project-4']) {
-  for (const theme of ['light', 'dark']) {
-    const path = `cards/${id}-${theme}.svg`;
-    if (!files.has(path))
-      await unlink(here(path)).catch((error) => {
-        if (error.code !== 'ENOENT') throw error;
-      });
-  }
+// Retire old versions only after their replacements and both documents exist.
+for (const path of previous.values()) {
+  if (!files.has(path))
+    await unlink(here(path)).catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
 }
 console.log(
   `Validated ${files.size - 2} SVGs. Wrote README.md and profile/preview.html. ${image.fallback ? 'Using monogram.' : 'Using portrait.'} ${data.sample ? 'Sample data.' : 'Public GitHub data.'}`,
