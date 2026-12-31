@@ -70,6 +70,8 @@ export function about(theme, config) {
   const entries = config.about;
   const { p, text, heading, svg } = panel(theme, 1280, 130 + entries.length * 61);
   let body = heading('About me', branch) + text(1236, 62, '$ git log --graph', 23, p.dim, 'end');
+  const birth = config.birthYear ? `Born in ${config.birthYear}` : '';
+  if (birth) body += group(text(274, 62, '· ' + birth, 24, p.dim), 'show', 120);
   const mid = entries.length >= 3;
   const y = (i) => 128 + i * 61;
   for (let i = 0; i < entries.length - 1; i++) {
@@ -98,7 +100,8 @@ export function about(theme, config) {
       150 + i * 340,
     );
   });
-  return svg('About me. ' + entries.map((e) => e.message + ' (' + e.date + ')').join('. '), body);
+  const summary = ['About me', birth, ...entries.map((e) => `${e.message} (${e.date})`)];
+  return svg(summary.filter(Boolean).join('. '), body);
 }
 
 export function stack(theme, config) {
