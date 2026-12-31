@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>{{username}} · GitHub README</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0d1117;
+      color: #f0f6fc;
+      font:
+        15px system-ui,
+        sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #0d1117;
+      border-bottom: 1px solid #30363d;
+      z-index: 1;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 960px;
+      padding: 13px 32px;
+      margin: auto;
+      gap: 12px;
+    }
+    strong {
+      font:
+        600 15px ui-monospace,
+        Consolas,
+        monospace;
+    }
+    strong span {
+      color: #a1adb9;
+    }
+    fieldset {
+      margin: 0;
+      border: 1px solid #3d444d;
+      padding: 3px;
+      border-radius: 9px;
+      display: flex;
+      gap: 3px;
+    }
+    label {
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 14px;
+    }
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    input:checked + label {
+      background: #323940;
+    }
+    input:focus-visible + label,
+    a:focus-visible {
+      outline: 3px solid #58a6ff;
+      outline-offset: 1px;
+    }
+    section {
+      padding: 26px 32px;
+      min-width: 0;
+      background: #0d1117;
+    }
+    .light {
+      background: #fff;
+    }
+    .readme {
+      margin: auto;
+      max-width: 896px;
+      display: grid;
+      gap: 16px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    img,
+    a {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      height: auto;
+    }
+    .n2 > * {
+      width: 49%;
+    }
+    .n4 > * {
+      width: 23%;
+    }
+    body:has(#dark:checked) .light,
+    body:has(#light:checked) .dark {
+      display: none;
+    }
+    body:has(#light:checked) {
+      background: white;
+    }
+    @media (min-width: 1250px) {
+      body:has(#both:checked) main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      nav {
+        padding: 10px 12px;
+      }
+      strong span {
+        display: none;
+      }
+      label {
+        padding: 6px 9px;
+        font-size: 13px;
+      }
+      strong {
+        font-size: 13px;
+      }
+      section {
+        padding: 14px 10px;
+      }
+      .readme {
+        gap: 8px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong>{{username}}<span> / README.md</span></strong>
+      <fieldset aria-label="Giao diện">
+        <input name="theme" type="radio" id="dark" checked /><label for="dark">Tối</label>
+        <input name="theme" type="radio" id="light" /><label for="light">Sáng</label>
+        <input name="theme" type="radio" id="both" /><label for="both">Cả hai</label>
+      </fieldset>
+    </nav>
+  </header>
+  <main>{{sections}}</main>
+</html>

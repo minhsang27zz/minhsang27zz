@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="94" viewBox="0 0 300 94" role="img" aria-label="Repositories">
+<title>Repositories</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAASUABAAAAAACNQAAAQ6AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVDYAVBEICoYQhQ4LGgABNgIkAzAEIAWEMgcgDAcbHAfIngU52WlKbqhMmZuY+rWFlwnB81+d/X3VnZxM9QhOht9w5pNLSFsAO8D3v9bmRHH7CTWfFZs9lYwlzSSxkGmBxCPCA3Hv3p8jkbG08y7NJnXefWycZ18kgQCg/geAff3/3zt9t7bN4xsD70QZR3Nij9vT2iIRLF6L+tRYlsZTP2aaOKVQN9G1azy5KwR4AgDFIAzCxk44aEKAFimS7OvOr4OdCfj/PwABWqGajCfr2dDDq0E6kGPLOYb+W6opBskw7EwBOxADTAAcETtFcqHBDNtnYIEaWwHQaLzcaA2qAwoeMlUxteEOgHO05I3+/LuF6IElMxbk+/QuqKl6AMSyEcJBgUACEql3P8FrAAY8ThSDD0IxCBX4AiAAFDBAIIOAQKbqAE8OiqklJNJ5/2LGIe7PzCbrrbE6YWAhGHEfAJ4AQoEXeAeymjsDY46i9HBcUSS/cucRrrW/d6h3cFZOqmWzqm7fZvqt+h2cHbUyrKqbMuOG1j3cd+6IzLh79yiMp+nX+6yLEdatW51CstzXoF0llqHFS1mAlulAsG3VTfE1ZNltbBbWfMaR3uqv3XckTbdhD6BY9KNT79kUX2G0te68lXZWZpwpbju1yrnWDrfR609oPecU048XtXlAufZy3xFDi5UjynU43bIYNJ5BLWetW5xm+qnmD57V699eclxjZkb5WV48a2Zy95TFI4veFBX9FY2krqjdp915XP2murN7n/badc4nJztbryv7cGXRYE9qnQlrRbVjym5KnF+lIb/Q9P7datuA0FN7BlKXg6jNW/OiZqXpcJ26Zya7xiXq9f/3aV/ndLvWFhY8u9zO7TT7PRg1oMhds/nc+NqpfvxYLfOweatrvPnc6EW4mr5xgHe+u3ixc0F+3mXR4qIqek6HDSiLH+6wuLuwg8pJ5YRo12V+QdTZkYK8omNy4Xj2mHSflIzm/9jop811PDp6ta4/s3C+dlbZYcCSpdaYylNJyQ3J2Kh+rOfo6tWh8eyysCWCcNhYnytbM2DNhtEb7gy4E+XsvB9A3SdpZWzcXVLSXVzsLWqKCeysiTUxENAUqI3h224jQG3N/fNaX+7mU/7VYRgvAB7e2LK+3fzBtU8/y/7Hq4XGH2CnAAg+nEddT1h/R7dBZBHPsD27PizDrOKic3YPTmH6mxrBYwR4WobDIey8iBkU0KYykdgDOMWPUSYiPZIp3q7IDOWWy0yZ+spswjWW2qWLlxPwFAw+dP1L+aJBS0R1QjPD64RCdGYLEvEEXrOQ1yi3EyKNxwKiIQ1aQjwfxQm3TcjNQ0Q0TL5s+fLk0buZq4RVU3RWmYZG9UmvnTUvsXIM0YW43xhj8uWWOFbrFWALd8bNuduYBJ3R4hp8bUxA3JAtledCXjqPXjly9COekuxzqlEvRNVEgsZs9r2+GoZMvf99tAKRfUz+z7m5CAA=) format('woff2');}svg{--ink:#BC131A;--glow:#FF7F78}text{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-ligatures:none}
+.pop,.flip,.drop,.line,.letter{transform-box:fill-box;transform-origin:center}
+.line{transform-origin:top}
+.graph{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.show,.line,.letter,.graph,.finish{
+   animation:appear 12s ease-out var(--d,0ms) infinite both
+ }
+ .pop{animation-name:pop}.flip{animation-name:flip}.drop{animation-name:drop}
+ .line{animation-name:grow}.letter{animation-name:light}.graph{animation-name:noise}
+ .finish{animation-name:finish}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes appear{0%,85%,100%{opacity:0}4%,79%{opacity:1}}
+@keyframes pop{0%,85%,100%{opacity:0;transform:scale(.12)}2%{opacity:1;transform:scale(1.12)}4%,80%{opacity:1;transform:scale(1)}}
+@keyframes flip{0%,86%,100%{opacity:0;transform:scaleX(0)}3%{opacity:1;transform:scaleX(1.08)}5%,79%{opacity:1;transform:scaleX(1)}}
+@keyframes drop{0%,86%,100%{opacity:0;transform:translateY(-54px)}3%{opacity:1;transform:translateY(3px)}5%,79%{opacity:1;transform:translateY(0)}}
+@keyframes grow{0%,86%,100%{transform:scaleY(0)}4%,80%{transform:scaleY(1)}}
+@keyframes light{0%,85%,100%{opacity:0;transform:scale(.25)}3%,80%{opacity:1;transform:scale(1)}5%,14%{fill:var(--ink)}9%{fill:var(--glow)}}
+@keyframes noise{0%,3%,99%,100%{opacity:.82}15%,90%{opacity:0}}
+@keyframes finish{0%,85%,100%{opacity:0}3%,79%{opacity:1}}
+</style>
+<rect x="1" y="1" width="298" height="92" rx="24" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<g class="flip" style="--d:140ms"><path transform="translate(34 29) scale(1.5)" fill="none" stroke="#BC131A" stroke-width="2" stroke-linejoin="round" d="M5 20V5Q5 3 7 3H19V18H7Q5 18 5 20T7 22H19 M9 6V15"/><text x="86" y="55" font-size="25" fill="#1E0B0C" text-anchor="start">Repositories</text></g>
+</svg>

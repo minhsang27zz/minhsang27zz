@@ -1,0 +1,56 @@
+{
+  "username": "minhsang27zz",
+  "name": "MINHSANG",
+  "role": "",
+  "location": "",
+  "tagline": "Building this profile with Node.js and SVG",
+  "photo": {
+    "file": "avatar.jpg", "zoom": 2.84, "centerX": 0.5465, "centerY": 0.406,
+    "outline": [[7.6,17],[8,12],[10,8],[14,5.5],[18,4],[23,4],[27,6.5],[31,9],[31.8,13],[31.5,19],[32.8,20],[32,26],[31,27],[29.5,31],[28,33],[28,36],[35,40],[7,40],[14,36],[14,33],[12,30],[10,28],[8,24],[8,21],[9,21]]
+  },
+  "about": [
+    { "message": "Build an animated GitHub profile", "date": "2026-12-31" },
+    { "message": "Turn SVG squares into a pixel portrait", "date": "2026-12-31" },
+    { "message": "Start bmtt-hutech-1903 in Python", "date": "2026-05-15" },
+    { "message": "Join GitHub as @minhsang27zz", "date": "2025-10-02" }
+  ],
+  "stack": ["Python", "JavaScript", "Node.js", "SVG", "Git", "GitHub", "Actions", "npm"],
+  "projects": [
+    {
+      "name": "minhsang27zz",
+      "url": "https://github.com/minhsang27zz/minhsang27zz",
+      "description": "My GitHub profile, drawn with animated SVG tiles.",
+      "language": "JavaScript",
+      "tags": ["SVG", "Node.js", "Actions"]
+    },
+    {
+      "name": "bmtt-hutech-1903",
+      "url": "https://github.com/minhsang27zz/bmtt-hutech-1903",
+      "description": "My Python work for BMTT at HUTECH.",
+      "language": "Python",
+      "tags": ["BMTT", "HUTECH"]
+    },
+    {
+      "name": "lovell/sharp",
+      "url": "https://github.com/lovell/sharp",
+      "description": "Resizes a photo to a grid of 40 by 40 pixels.",
+      "language": "JavaScript",
+      "tags": ["Images", "Node.js"],
+      "library": true
+    },
+    {
+      "name": "simple-icons/simple-icons",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "description": "Provides the vector logos in the tool tiles.",
+      "language": "JavaScript",
+      "tags": ["Icons", "Logos"],
+      "library": true
+    }
+  ],
+  "links": {
+    "instagram": "",
+    "github": "https://github.com/minhsang27zz",
+    "linkedin": "",
+    "email": "minhsang27032005@gmail.com"
+  }
+}

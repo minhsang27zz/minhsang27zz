@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="94" viewBox="0 0 300 94" role="img" aria-label="Email">
+<title>Email</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPMABAAAAAAB2gAAANyAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVDYATBEICoNIgn8LFAABNgIkAyQEIAWEMgcgDAcb8wVRlDDKCrIfBzmZqym+EEWx7CweuLKzPhAR0UTZ7G3xmv+8Xt+57yX5gPJJZMjMypVYunJldesOLMqtthoeqP3St5vwv1CJSRKBAiDbq+pUgo6wRbakiPfpERWnKbVQs6wF/H6Q79vhz+e5nN6/LXYbD/zeUYa9aE4tjcamorYFVORjg4wpdiS9LA5Itm2zSCKoRbihQKJBzEEel7cICBAKAACGIRwRSQgBgqVKReMmjMwgkACAPwGAAMFqdGHK7eX1iupAOICmTx2WBYM/CeBYROs3aW0IBFCFACDwGglDCCfE2XE2EdiJOBswvNbTQlVhFDAIwrbkjwyNAfDMePaCv/8fwf+Gbq1Q/u1TWIf4AshEhARigFgEyMF2rTKpBDBvV2xUhTAcYaEaABAAYAAOiMURIJagARAsEMP0UpjZkx8hbBWpNnmyKQiwhlBKqgA5UFIHJdjffBmNUM+IGCa4aXkuLSuPKMhlYhhyUDfjxA/7O8ta5Sk/sRuVP5WjTz6xnIKL932ZebJDCD447LudhRAeTGEsBBVmZ3PXBmFPZRmyIqQb7f/8Eu+z7cZyvjfLT8RrWXdihv0rO1n21c57cXPliLdNV6b8HrESn4Jmly6MTljm109wl/WK4gPjWwOHdy+u6LzauU0eTUx963Jf7nx9X0NJ3zH626HzLkxc+3zadW306OZae/qPFRWP1ry6taZjaUZO+hWzgR2Ugdh/PTsUllb0tSo5f3sOKK5uGum4LHk4m9joXNrVuTxeKcSuB6LrwdxLcuszue3PZLY6bYXYgQCQBNbQxlgAxoB1L6gelxCADShs8PHsXRQx7FtpQcE7gK8PrlnZ/sW9z/+Hpix2quAvkDAAQPC3kmy2wv/bPkTA2aA42xKwjCbjGFLvqR7wXQAEOaHULcX+3TgGCLYLR4VlgEd+ikZSfdOYcO80rsVJTVDCoImSjaiSIlm6AKHiUcUEW7laMGCKk53CYZBKYWOmNU/PzMhENURP1cVDYebgNcrJwanUFD0jHxuFxxw9Dy+zlpVVKaNRlSopIXczOeAYK82GdGkObz96D2zu5uSylSdjXlalAinZzAV9H19eNMHDyUJP613UyUdl4uQxPasCJiqVi1eTcuWMzFQmPhpltJzsygMGLc+bKcSxY/4VqgCk9l5Ih28IpwEA) format('woff2');}svg{--ink:#BC131A;--glow:#FF7F78}text{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-ligatures:none}
+.pop,.flip,.drop,.line,.letter{transform-box:fill-box;transform-origin:center}
+.line{transform-origin:top}
+.graph{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.show,.line,.letter,.graph,.finish{
+   animation:appear 12s ease-out var(--d,0ms) infinite both
+ }
+ .pop{animation-name:pop}.flip{animation-name:flip}.drop{animation-name:drop}
+ .line{animation-name:grow}.letter{animation-name:light}.graph{animation-name:noise}
+ .finish{animation-name:finish}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes appear{0%,85%,100%{opacity:0}4%,79%{opacity:1}}
+@keyframes pop{0%,85%,100%{opacity:0;transform:scale(.12)}2%{opacity:1;transform:scale(1.12)}4%,80%{opacity:1;transform:scale(1)}}
+@keyframes flip{0%,86%,100%{opacity:0;transform:scaleX(0)}3%{opacity:1;transform:scaleX(1.08)}5%,79%{opacity:1;transform:scaleX(1)}}
+@keyframes drop{0%,86%,100%{opacity:0;transform:translateY(-54px)}3%{opacity:1;transform:translateY(3px)}5%,79%{opacity:1;transform:translateY(0)}}
+@keyframes grow{0%,86%,100%{transform:scaleY(0)}4%,80%{transform:scaleY(1)}}
+@keyframes light{0%,85%,100%{opacity:0;transform:scale(.25)}3%,80%{opacity:1;transform:scale(1)}5%,14%{fill:var(--ink)}9%{fill:var(--glow)}}
+@keyframes noise{0%,3%,99%,100%{opacity:.82}15%,90%{opacity:0}}
+@keyframes finish{0%,85%,100%{opacity:0}3%,79%{opacity:1}}
+</style>
+<rect x="1" y="1" width="298" height="92" rx="24" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<g class="flip" style="--d:140ms"><path transform="translate(86 29) scale(1.5)" fill="none" stroke="#BC131A" stroke-width="2" stroke-linejoin="round" d="M2 5H22V19H2Z M2 5L12 13L22 5"/><text x="138" y="55" font-size="25" fill="#1E0B0C" text-anchor="start">Email</text></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="94" viewBox="0 0 300 94" role="img" aria-label="Stars">
+<title>Stars</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPEABAAAAAABzQAAANrAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVDYARBEICoNsgzsLDgABNgIkAw4EIAWEMgcgDAcb2QXIHoVxwx2tTZZYDPn/KMHhlQiSMb3/lgcYT+QXv0whqHmSZKsnJOsJB2gkKVvwP9q09yHpJFAXulIVJymbUKNDyIrraf1wUbmJ2lWl/wFgXf/P5fTGtAl29/FEjs74eE1ceM3JbQsooijs+RLoJdRLLNKcs3anHaKkJodDkmYmSx5PF6AbQCJEjxCoCxSIlspqWmCgAzr/gwB1YcIwxKvuZ6I2BmeAkxWzI41BD3ldJFg5H0dIigIgoQb14UcsLwK+sUMr/GnfodCMGAH0+Pw+5BTzCCP0CDFgwDACE5gri1UjwPG5OEIuIAwWYcIVQAASFMAwFoFhOgmgyoABO0RaR0TUo2a3DdGlMnX+1zdfBnTDI54APwCKAAKDEJoP4r1jPcSV9+4RP/8uv+o2LbiQ1tZwC+7fv+xuK7fgFrfyBhrnU1vv3kXjzp3WleMWz9OCa7684svNjCDrxEUTV7Stuk/ErTyF+Vd5PQ9+d4FBmDv8PNIK5ndc5C1yljyD8+XOE9xadDywnBPHcvT38uBxOZ/nEVurGk7M6s7T4otTs9O/xIcfW9Hu2+TdOV6Xl9Y5mFRqnTGCrovYTanJ86MjDs7q8mvy6lAa87J65GR8NLaaOmobhtr7NyRG9SdEL65XDdXTO3sGbea2qarJIz23u2xye3pZRkzZuog/YZFzYZpS5KAJBZ11XbWd0ogYNiM4Y1VS8uz0LvhUc7vCUkri7FEu4dEJX4XgPftLjV1OLRWVtYPN5rBOuV5fbA87NTksdr4QlCOVG/ucOmuqGqztMqxrrS3VQdvkbbu0Xffke0HpaVtlAALkgk68ffF1v0vOVwPLfoD/WwduAP4f3fj0M/v/hFzN/kEZAwj4xzQPCeavdgAEPyuyA11yZTGpEIdA2QYYHIID874CBtTNxaKiEfCOHxVIoCfAcHYNWDk2gk6MKaDnr0ZxEGWCioBu3qgLyX1TruDANsUo0ZhKGtEImVk7iczCSlNFoimiEsnG2NRSjFHEaiKxsBshUrWRqGxkijGCJHGSJEqUJ4LTEhzBSclWpUi2+mqzveJiMcW4GdQXu4IkCTkXtHSItMvNeQO1dIdIzNK8kB26VgqVdV0EK41mnE2WePEsZPJ9diZxzBSj4hX2jX+3isRCYx1JEgiTz/R/yXVrAA==) format('woff2');}svg{--ink:#BC131A;--glow:#FF7F78}text{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-ligatures:none}
+.pop,.flip,.drop,.line,.letter{transform-box:fill-box;transform-origin:center}
+.line{transform-origin:top}
+.graph{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.show,.line,.letter,.graph,.finish{
+   animation:appear 12s ease-out var(--d,0ms) infinite both
+ }
+ .pop{animation-name:pop}.flip{animation-name:flip}.drop{animation-name:drop}
+ .line{animation-name:grow}.letter{animation-name:light}.graph{animation-name:noise}
+ .finish{animation-name:finish}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes appear{0%,85%,100%{opacity:0}4%,79%{opacity:1}}
+@keyframes pop{0%,85%,100%{opacity:0;transform:scale(.12)}2%{opacity:1;transform:scale(1.12)}4%,80%{opacity:1;transform:scale(1)}}
+@keyframes flip{0%,86%,100%{opacity:0;transform:scaleX(0)}3%{opacity:1;transform:scaleX(1.08)}5%,79%{opacity:1;transform:scaleX(1)}}
+@keyframes drop{0%,86%,100%{opacity:0;transform:translateY(-54px)}3%{opacity:1;transform:translateY(3px)}5%,79%{opacity:1;transform:translateY(0)}}
+@keyframes grow{0%,86%,100%{transform:scaleY(0)}4%,80%{transform:scaleY(1)}}
+@keyframes light{0%,85%,100%{opacity:0;transform:scale(.25)}3%,80%{opacity:1;transform:scale(1)}5%,14%{fill:var(--ink)}9%{fill:var(--glow)}}
+@keyframes noise{0%,3%,99%,100%{opacity:.82}15%,90%{opacity:0}}
+@keyframes finish{0%,85%,100%{opacity:0}3%,79%{opacity:1}}
+</style>
+<rect x="1" y="1" width="298" height="92" rx="24" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<g class="flip" style="--d:140ms"><path transform="translate(86 29) scale(1.5)" fill="none" stroke="#BC131A" stroke-width="2" stroke-linejoin="round" d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z"/><text x="138" y="55" font-size="25" fill="#1E0B0C" text-anchor="start">Stars</text></g>
+</svg>

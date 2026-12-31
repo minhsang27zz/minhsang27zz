@@ -1,0 +1,210 @@
+import { createHash } from 'node:crypto';
+import { wordmark } from './pixels.mjs';
+import { anim, box, clampText, fit, glyph, group, logo, panel, square } from './svg.mjs';
+
+const heart = '0110110/1111111/1111111/0111110/0011100/0001000';
+const branch = '0111001/0101001/0111011/0011100/0010000/0111000/0111000';
+
+export function header(theme, config, image) {
+  const { p, text, svg } = panel(theme, 1280, 420);
+  const { name, username, role, location, tagline } = config;
+  let art = '',
+    letters = '',
+    texture = '',
+    noise = '';
+  const shades = theme === 'dark' ? p.photo : [...p.photo].reverse();
+  for (let i = 0; i < 1600; i++) {
+    const x = i % 40,
+      y = Math.floor(i / 40),
+      v = image.grid[i];
+    art += square(
+      38 + 9 * x,
+      31 + 9 * y,
+      8,
+      v ? shades[v - 1] : p.q[0],
+      v ? anim('pop', x * 18 + y * 14) : '',
+    );
+  }
+  const glyphs = wordmark(name),
+    cols = glyphs.length * 6 - 1;
+  const size = Math.min(21, Math.floor(802 / (cols + 2)));
+  const width = Math.floor(802 / size);
+  for (let x = 0; x < width; x++)
+    for (let y = 0; y < 11; y++) {
+      const col = x - Math.floor((width - cols) / 2);
+      const bit = col >= 0 && col % 6 < 5 && glyphs[Math.floor(col / 6)]?.[y - 2] & (16 >> (col % 6));
+      const a = 436 + x * size,
+        b = 192 + size * (y - 5) - Math.floor(size / 2);
+      const r = ((x + 81) * (y + 72) * 1723 + x * x * 37 + y * 11) % 101;
+      texture += square(a, b, size - 2, r < 8 ? p.mid : p.q[0]);
+      if (r < 55) noise += square(a, b, size - 2, p.q[1 + (r % 4)]);
+      if (bit) letters += square(a, b, size - 2, p.ink, anim('letter', 280 + x * 28 + y * 9));
+    }
+  const handle = '@' + username;
+  let body = art + texture + group(noise, 'graph', 0) + letters;
+  body += group(
+    logo('GitHub', 438, 45, 36, p.text) + text(492, 73, handle, fit(28, handle, 520)),
+    'show',
+    100,
+  );
+  for (let k = 0; k < 3; k++) body += glyph(heart, 1090 + 52 * k, 48, 5, p.q[4 - k], 450 + k * 130);
+  const first = role || tagline;
+  const y = location ? 329 : 348;
+  body += group(
+    text(437, y, '>', 29, p.ink) +
+      text(473, y, first, fit(28, first, 735)) +
+      box(484 + Math.round(0.6 * first.length * fit(28, first, 735)), y - 22, 13, 25, 1, p.ink),
+    'show',
+    980,
+  );
+  if (location)
+    body += group(
+      glyph('01110/10001/10101/10001/01010/00100', 437, 352, 4, p.dim) + text(473, 374, location, 24, p.dim),
+      'show',
+      1180,
+    );
+  return svg([name, handle, first, location].filter(Boolean).join(' · '), body);
+}
+
+export function about(theme, config) {
+  const entries = config.about;
+  const { p, text, heading, svg } = panel(theme, 1280, 130 + entries.length * 61);
+  let body = heading('About me', branch) + text(1236, 62, '$ git log --graph', 23, p.dim, 'end');
+  const mid = entries.length >= 3;
+  const y = (i) => 128 + i * 61;
+  for (let i = 0; i < entries.length - 1; i++) {
+    body += box(55, y(i), 4, 62, 0, p.q[2], anim('line', 185 + i * 340));
+    if (mid && (i === 0 || i === 1)) {
+      const path =
+        i === 0
+          ? `M57 ${y(0)}v14q0 10 12 10h5q14 0 14 14v23`
+          : `M88 ${y(1)}v21q0 12 -14 12h-5q-12 0 -12 12v16`;
+      body += `<path d="${path}" fill="none" stroke="${p.ink}" stroke-width="4"${anim('line', 200 + i * 340)}/>`;
+    }
+  }
+  entries.forEach(({ message, date }, i) => {
+    const hash = createHash('sha256').update(message).digest('hex').slice(0, 7);
+    const label = i ? '' : '(HEAD -> main)';
+    const x = mid && i === 1 ? 88 : 57;
+    const start = i ? 273 : 474;
+    body += group(
+      box(x - 10, y(i) - 10, 20, 20, 4, p.ink) +
+        box(x - 5, y(i) - 5, 10, 10, 2, i ? p.bg : p.ink) +
+        text(133, y(i) + 8, hash, 24, p.ink) +
+        text(271, y(i) + 8, label, 21, p.ink) +
+        text(start, y(i) + 8, message, fit(25, message, 1042 - start)) +
+        text(1236, y(i) + 8, date, 23, p.dim, 'end'),
+      'show',
+      150 + i * 340,
+    );
+  });
+  return svg('About me. ' + entries.map((e) => e.message + ' (' + e.date + ')').join('. '), body);
+}
+
+export function stack(theme, config) {
+  const { stack } = config;
+  if (!stack.length || stack.length > 16) throw Error('Choose 1–16 tools.');
+  const rows = Math.ceil(stack.length / 8);
+  const { p, text, heading, svg } = panel(theme, 1280, 125 + rows * 153);
+  let body = heading('Toolbox', '0011100/0100010/1111111/1000001/1111111/1010101/1111111');
+  stack.forEach((tool, i) => {
+    const count = Math.min(8, stack.length - 8 * Math.floor(i / 8));
+    const x = 40 + (8 - count) * 76 + 152 * (i % 8),
+      y = 99 + 153 * Math.floor(i / 8);
+    const tile =
+      box(x, y, 136, 136, 15, p.faint, ` stroke="${p.border}" stroke-width="2"`) +
+      logo(tool, x + 41, y + 21, 54, p.ink) +
+      text(x + 68, y + 111, tool, fit(20, tool, 122), p.text, 'middle');
+    body += group(tile, 'flip', 80 + Math.round((1480 * i) / stack.length));
+  });
+  return svg('Tools: ' + stack.join(', '), body);
+}
+
+export function projectHeading(theme, projects) {
+  const { p, text, heading, svg } = panel(theme, 1280, 102);
+  const label = projects.some((p) => p.library) ? 'Projects & libraries' : 'Projects';
+  return svg(
+    label,
+    heading(label, '1110000/1001111/1111111/1000001/1000001/1000001/1111111') +
+      group(text(1235, 62, '$ git remote -v', 22, p.dim, 'end'), 'show', 350),
+  );
+}
+
+export function project(theme, item) {
+  const { name, description, language, tags, library } = item;
+  const { p, text, svg } = panel(theme, 630, 278);
+  const title = library ? 'Library' : 'My repo';
+  let body = glyph('111111/100001/101101/101101/100001/111111/010010', 35, 34, 4, p.ink);
+  body += group(text(75, 56, title, 20, p.dim) + text(35, 108, name, fit(32, name, 550)), 'show', 180);
+  body += glyph('011111/000011/000101/001001/010001/100000', 567, 34, 5, p.ink, 460);
+  const lines = [''];
+  for (const word of description.split(/\s+/)) {
+    if (lines.at(-1).length + word.length > 39) lines.push('');
+    lines[lines.length - 1] = (lines.at(-1) + ' ' + word).trim();
+  }
+  const rows = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines;
+  rows.forEach(
+    (l, i) => (body += group(text(35, 151 + i * 30, l, fit(23, l, 555), p.dim), 'show', 420 + i * 140)),
+  );
+  const languageColor =
+    language === 'Python'
+      ? '#4389BE'
+      : language === 'JavaScript'
+        ? theme === 'dark'
+          ? '#F7DF70'
+          : '#BC890E'
+        : p.ink;
+  body += group(
+    `<circle cx="44" cy="232" r="9" fill="${languageColor}"/>` +
+      text(64, 239, language, fit(21, language, 168)),
+    'show',
+    770,
+  );
+  let right = 595;
+  const maxTag = Math.floor((354 / tags.length - 32) / 11.5);
+  [...tags].reverse().forEach((tag, i) => {
+    const label = clampText(tag, maxTag),
+      width = label.length * 11.5 + 22;
+    right -= width;
+    body += group(
+      box(right, 213, width, 38, 8, p.mid) + text(right + width / 2, 239, label, 19, p.text, 'middle'),
+      'pop',
+      970 - 100 * i,
+    );
+    right -= 10;
+  });
+  return svg(`${title} · ${name}. ${description} ${language}. ${tags.join(', ')}`, body);
+}
+
+// Keep all four buttons useful without guessing someone's email or social handles.
+export function contacts({ links, username }) {
+  const owner = links.github || 'https://github.com/' + username;
+  return [
+    links.instagram ? ['Instagram', links.instagram] : ['Repositories', owner + '?tab=repositories'],
+    ['GitHub', owner],
+    links.linkedin ? ['LinkedIn', links.linkedin] : ['Stars', owner + '?tab=stars'],
+    links.email
+      ? ['Email', 'mailto:' + links.email.replace(/^mailto:/i, '')]
+      : ['Followers', owner + '?tab=followers'],
+  ];
+}
+export function button(theme, label) {
+  const { p, text, svg } = panel(theme, 300, 94);
+  const size = fit(25, label, 187),
+    x = Math.floor((300 - (0.6 * size * label.length + 52)) / 2);
+  const icon = logo(label, x, 29, 36, p.ink);
+  return svg(label, group(icon + text(x + 52, 55, label, size), 'flip', 140));
+}
+export function footer(theme) {
+  const { p, text, svg } = panel(theme, 1280, 125);
+  const command = 'git push origin main',
+    status = 'Everything up-to-date';
+  let body = group(text(39, 72, '$', 27, p.ink) + text(73, 72, command, 24), 'show', 0);
+  for (let i = 0; i < 22; i++) {
+    const x = 403 + i * 22;
+    body +=
+      square(x, 54, 17, p.q[0]) + square(x, 54, 17, p.q[2 + Math.floor(i / 8)], anim('pop', 230 + i * 68));
+  }
+  body += group(text(1239, 72, status, 24, p.text, 'end'), 'finish', 1830);
+  return svg(command + ' · ' + status, body);
+}
