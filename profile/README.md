@@ -17,6 +17,7 @@ Mở [trang xem trước](http://127.0.0.1:4173/) rồi chọn **Tối**, **Sán
 
 - Tên pixel nhận tối đa 8 chữ cái hoặc chữ số. Tên tiếng Việt được bỏ dấu trên lưới. Sau khi tên hiện xong, lưới chuyển sang năm sinh trong `birthYear`. Để `birthYear` trống nếu chỉ muốn hiện tên. Chế độ giảm chuyển động giữ nguyên tên.
 - Dòng `role` hiển thị tên trường hoặc vai trò, và `studyYears` hiển thị niên khóa bên dưới. Khi `role` trống, phần đầu dùng `tagline`. Khi `location` trống, địa điểm được ẩn.
+- Trong phần About me, `major` là ngành học và `specialization` là chuyên ngành. Để trống mục nào thì thẻ sẽ ẩn mục đó.
 - `about` xếp từ mới đến cũ. Mã ngắn được tạo từ từng dòng giới thiệu. Các mã này chỉ dùng cho hiệu ứng nhật ký Git.
 - `stack` nhận tối đa 16 tên. Trong `projects`, xếp các repo ưu tiên theo thứ tự bạn muốn. GitHub Actions điền các vị trí trống bằng repo công khai được push gần nhất của tài khoản, bỏ qua fork. Tối đa bốn dự án được hiển thị.
 - Dùng `"kind": "team"` để ghim dự án nhóm của tài khoản khác, và `"kind": "private"` cho repo chỉ người có quyền mới mở được. Tên và liên kết của thẻ sẽ hiện trên hồ sơ công khai sau khi push. Workflow chỉ truy vấn dữ liệu công khai. Nếu repo riêng tư của bạn chuyển sang công khai, lần cập nhật thành công kế tiếp sẽ dùng nhãn và dữ liệu công khai. Khi chưa tải dữ liệu GitHub về máy, bản xem trước dùng thông tin trong cấu hình.

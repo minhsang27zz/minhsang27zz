@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { collect, moreLanguages } from './fetch.mjs';
 import { percentages, streaks, here, loadData, readJSON, sampleData, selectProjects } from './data.mjs';
-import { contacts, header, project } from './identity.mjs';
+import { about, contacts, header, project } from './identity.mjs';
 import { computer, wordmark } from './pixels.mjs';
 import { validateSVG } from './svg.mjs';
 import { languages, stats, streak } from './metrics.mjs';
@@ -69,6 +69,23 @@ test('header draws name and birth year as separate layers and keeps the school i
   assert.match(xml, /@keyframes writeYear/);
   const withoutYear = await header('light', { ...cfg, birthYear: null }, { grid });
   assert.ok(!withoutYear.includes('yearPixels'));
+});
+
+test('the academic fields can be shown together, individually or omitted', async () => {
+  const cfg = {
+    about: [{ message: 'Build a profile', date: '2026' }],
+    major: 'Công nghệ thông tin',
+    specialization: 'Công nghệ phần mềm',
+  };
+  for (const theme of ['dark', 'light']) {
+    const full = await about(theme, cfg);
+    const one = await about(theme, { ...cfg, specialization: '' });
+    const none = await about(theme, { ...cfg, specialization: '', major: '' });
+    for (const xml of [full, one, none]) validateSVG(xml);
+    assert.ok(full.includes(cfg.major) && full.includes(cfg.specialization));
+    assert.ok(one.includes(cfg.major) && !one.includes('Chuyên ngành'));
+    assert.ok(!none.includes('Ngành'));
+  }
 });
 
 test('automatic project cards use only owned public repos, prioritize pins and never duplicate entries', async () => {

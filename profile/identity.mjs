@@ -125,12 +125,34 @@ export function header(theme, config, image) {
 
 export function about(theme, config) {
   const entries = config.about;
-  const { p, text, heading, svg } = panel(theme, 1280, 130 + entries.length * 61);
+  const studies = [
+    ['Ngành', config.major, '000010000/001111100/111111111/001111101/010001001/011111001/001110000'],
+    [
+      'Chuyên ngành',
+      config.specialization,
+      '000001000/001001100/010010010/100010001/010010010/001100100/000100000',
+    ],
+  ].filter(([, value]) => value);
+  const offset = studies.length ? 108 : 0;
+  const { p, text, heading, svg } = panel(theme, 1280, 130 + offset + entries.length * 61);
   let body = heading('About me', branch) + text(1236, 62, '$ git log --graph', 23, p.dim, 'end');
   const birth = config.birthYear ? `Born in ${config.birthYear}` : '';
   if (birth) body += group(text(274, 62, '· ' + birth, 24, p.dim), 'show', 120);
+  if (studies.length) {
+    body += box(41, 189, 1198, 2, 0, p.border);
+    if (studies.length === 2) body += box(625, 99, 2, 63, 0, p.border);
+    studies.forEach(([label, value, icon], i) => {
+      const x = i ? 674 : 42;
+      body += glyph(icon, x, 111, 6, p.ink, 60 + i * 140);
+      body += group(
+        text(x + 78, 118, label, 22, p.dim) + text(x + 78, 158, value, fit(31, value, 483)),
+        'show',
+        150 + i * 140,
+      );
+    });
+  }
   const mid = entries.length >= 3;
-  const y = (i) => 128 + i * 61;
+  const y = (i) => 128 + offset + i * 61;
   for (let i = 0; i < entries.length - 1; i++) {
     body += box(55, y(i), 4, 62, 0, p.q[2], anim('line', 185 + i * 340));
     if (mid && (i === 0 || i === 1)) {
@@ -157,7 +179,12 @@ export function about(theme, config) {
       150 + i * 340,
     );
   });
-  const summary = ['About me', birth, ...entries.map((e) => `${e.message} (${e.date})`)];
+  const summary = [
+    'About me',
+    birth,
+    ...studies.map(([label, value]) => label + ' ' + value),
+    ...entries.map((e) => `${e.message} (${e.date})`),
+  ];
   return svg(summary.filter(Boolean).join('. '), body);
 }
 
