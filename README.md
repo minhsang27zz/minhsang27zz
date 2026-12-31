@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark-c41530d7b442.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light-2e6224c4065b.svg"><img src="./profile/cards/stats-light-2e6224c4065b.svg" width="49%" alt="Commits 83, PRs 6, Issues 0, Stars 0, Repos 4, followers 0"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark-3510536dfe1c.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light-1a9d3dad1f5b.svg"><img src="./profile/cards/stats-light-1a9d3dad1f5b.svg" width="49%" alt="Commits 84, PRs 6, Issues 0, Stars 0, Repos 4, followers 0"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark-33504ed86566.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light-72487e1b1b83.svg"><img src="./profile/cards/languages-light-72487e1b1b83.svg" width="49%" alt="Languages. Python 38%, TypeScript 34%, JavaScript 14%, Kotlin 8%, Other 6%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-8e00486f0a46.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-3569d87cb6dd.svg"><img src="./profile/cards/streak-light-3569d87cb6dd.svg" width="100%" alt="93 contributions. Current streak 1 days (Dec 31). Longest 2 days (Oct 21 – Oct 22)."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark-ea30b8ece020.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light-2ddeedcbc04b.svg"><img src="./profile/cards/streak-light-2ddeedcbc04b.svg" width="100%" alt="94 contributions. Current streak 1 days (Dec 31). Longest 2 days (Oct 21 – Oct 22)."></picture>
 </p>
 
 <p align="center">
