@@ -40,7 +40,7 @@ test('all images are valid, self-contained and linked to the correct theme', asy
   }
 });
 
-test('project cards use only owned public repos, prioritize pins and never duplicate entries', async () => {
+test('automatic project cards use only owned public repos, prioritize pins and never duplicate entries', async () => {
   const repo = (name, date = '') => ({
     name,
     url: 'https://github.com/me/' + name,
@@ -59,6 +59,41 @@ test('project cards use only owned public repos, prioritize pins and never dupli
   );
   assert.equal(selectProjects(cfg, { projects: [...items, repo('a'), repo('b')] }).length, 4);
   validateSVG(await project('dark', repo('empty')));
+});
+
+test('team and private pins survive public refreshes and update when made public', async () => {
+  const shared = {
+    name: 'course',
+    url: 'https://github.com/team/course',
+    kind: 'team',
+    displayName: 'Team project',
+    description: 'Project schedule',
+    format: 'DOCX',
+    tags: [],
+  };
+  const restricted = {
+    name: 'sports',
+    url: 'https://github.com/me/sports',
+    kind: 'private',
+    description: 'Booking',
+    tags: [],
+  };
+  const cfg = { username: 'me', projects: [shared, restricted, shared] };
+  const local = selectProjects(cfg, {});
+  assert.deepEqual(local, [shared, restricted]);
+  assert.deepEqual(selectProjects(cfg, { projects: [] }), local);
+  assert.match(await project('dark', shared), /Team project/);
+  assert.match(await project('light', restricted), /Private repo/);
+  const live = selectProjects(cfg, {
+    projects: [{ name: 'sports', url: restricted.url, language: 'Python', tags: [], description: '' }],
+  });
+  assert.equal(live.length, 2);
+  assert.equal(live[0].kind, 'team');
+  assert.equal(live[1].language, 'Python');
+  assert.doesNotMatch(await project('dark', live[1]), /Private repo/);
+  assert.throws(() =>
+    selectProjects({ ...cfg, projects: [{ ...shared, url: 'https://example.org/team/course' }] }, {}),
+  );
 });
 
 test('GitHub pagination, public activity, stars, forks and language sizes', async () => {

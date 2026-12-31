@@ -134,11 +134,18 @@ export function projectHeading(theme) {
 }
 
 export function project(theme, item) {
-  const { name, description, language, tags } = item;
+  const { name, description, tags, kind } = item;
+  const language = item.language || item.format || '';
   const { p, text, svg } = panel(theme, 630, 278);
-  const title = 'My repo';
-  const displayName = clampText(name, 36);
-  let body = glyph('111111/100001/101101/101101/100001/111111/010010', 35, 34, 4, p.ink);
+  const title = kind === 'team' ? 'Team project' : kind === 'private' ? 'Private repo' : 'My repo';
+  const displayName = clampText(item.displayName || name, 36);
+  const icon =
+    kind === 'private'
+      ? '0011100/0100010/0100010/1111111/1110111/1110111/1111111'
+      : kind === 'team'
+        ? '0110011/0110011/0000000/1110111/1010101/1010101/1010101'
+        : '111111/100001/101101/101101/100001/111111/010010';
+  let body = glyph(icon, 35, 34, 4, p.ink);
   body += group(
     text(75, 56, title, 20, p.dim) + text(35, 108, displayName, fit(32, displayName, 550)),
     'show',
@@ -184,7 +191,14 @@ export function project(theme, item) {
     right -= 10;
   });
   return svg(
-    [`${title} · ${name}.`, summary, language && language + '.', tags.join(', ')].filter(Boolean).join(' '),
+    [
+      `${title} · ${item.displayName ? item.displayName + ' (' + name + ')' : name}.`,
+      summary,
+      language && language + '.',
+      tags.join(', '),
+    ]
+      .filter(Boolean)
+      .join(' '),
     body,
   );
 }

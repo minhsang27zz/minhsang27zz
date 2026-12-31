@@ -5,7 +5,7 @@ export const readJSON = async (path) => JSON.parse(await readFile(here(path), 'u
 export const iso = (date) => date.toISOString().slice(0, 10);
 export const shift = (date, days) => iso(new Date(Date.parse(date) + days * 86400000));
 
-// The public OWNER query decides eligibility. Config supplies preferred copy and ordering.
+// Only explicitly configured pins can sit outside the owner's public repository list.
 export function selectProjects(config, data) {
   const owner = config.username.toLowerCase();
   const available = new Map();
@@ -13,11 +13,32 @@ export function selectProjects(config, data) {
     const name = project.name.toLowerCase();
     if (!/^[a-z0-9_.-]+$/.test(name) || name === '.' || name === '..') continue;
     if (project.url.toLowerCase() !== `https://github.com/${owner}/${name}`) continue;
-    available.set(name, project);
+    available.set(project.url.toLowerCase(), project);
   }
   const selected = [];
   for (const pinned of config.projects) {
-    const key = pinned.name.toLowerCase();
+    const key = pinned.url.toLowerCase();
+    if (selected.some((entry) => entry.url.toLowerCase() === key)) continue;
+    if (pinned.kind === 'team' || pinned.kind === 'private') {
+      const match = /^https:\/\/github\.com\/([a-z0-9-]+)\/([a-z0-9_.-]+)$/.exec(key);
+      if (!match || match[2] !== pinned.name.toLowerCase() || ['.', '..'].includes(match[2])) {
+        throw Error('Project URL must be a GitHub repository matching its configured name.');
+      }
+      // Once GitHub lists this private pin as public, use its public metadata and label.
+      if (pinned.kind === 'private' && data.projects && available.has(key)) {
+        const published = available.get(key);
+        selected.push({
+          ...published,
+          description: published.description || pinned.description,
+          tags: published.tags?.length ? published.tags : pinned.tags,
+        });
+        available.delete(key);
+        continue;
+      }
+      selected.push(pinned);
+      available.delete(key);
+      continue;
+    }
     const repo = available.get(key);
     if (!repo) continue;
     selected.push({

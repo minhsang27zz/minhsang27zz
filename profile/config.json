@@ -30,6 +30,22 @@
       "description": "My Python work for BMTT at HUTECH.",
       "language": "Python",
       "tags": ["BMTT", "HUTECH"]
+    },
+    {
+      "kind": "team",
+      "name": "Nhom9_QuanLyDuAnCongNgheThongTin",
+      "displayName": "AUTO360 · Team 9",
+      "url": "https://github.com/pl1182005-glitch/Nhom9_QuanLyDuAnCongNgheThongTin",
+      "description": "Our team defined the project scope, broke down tasks and estimated costs.",
+      "format": "DOCX / CSV",
+      "tags": ["Scope", "WBS", "Budget"]
+    },
+    {
+      "kind": "private",
+      "name": "Sports_Booking",
+      "url": "https://github.com/minhsang27zz/Sports_Booking",
+      "description": "My sports booking project.",
+      "tags": ["Sports", "Booking"]
     }
   ],
   "links": {

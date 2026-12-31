@@ -17,7 +17,8 @@ Mở [trang xem trước](http://127.0.0.1:4173/) rồi chọn **Tối**, **Sán
 
 - Tên pixel nhận tối đa 8 chữ cái hoặc chữ số. Tên tiếng Việt được bỏ dấu trên lưới. Khi `role` trống, phần đầu dùng `tagline`. Khi `location` trống, dòng địa điểm được ẩn.
 - `about` xếp từ mới đến cũ. Mã ngắn được tạo từ từng dòng giới thiệu. Các mã này chỉ dùng cho hiệu ứng nhật ký Git.
-- `stack` nhận tối đa 16 tên. Trong `projects`, xếp các repo ưu tiên theo thứ tự bạn muốn. GitHub Actions chỉ chọn repo công khai của tài khoản, bỏ qua fork và điền chỗ trống bằng các repo được push gần nhất. Tối đa bốn dự án được hiển thị. Khi chưa có dữ liệu API trên máy, bản xem trước dùng danh sách trong cấu hình.
+- `stack` nhận tối đa 16 tên. Trong `projects`, xếp các repo ưu tiên theo thứ tự bạn muốn. GitHub Actions điền các vị trí trống bằng repo công khai được push gần nhất của tài khoản, bỏ qua fork. Tối đa bốn dự án được hiển thị.
+- Dùng `"kind": "team"` để ghim dự án nhóm của tài khoản khác, và `"kind": "private"` cho repo chỉ người có quyền mới mở được. Tên và liên kết của thẻ sẽ hiện trên hồ sơ công khai sau khi push. Workflow chỉ truy vấn dữ liệu công khai. Nếu repo riêng tư của bạn chuyển sang công khai, lần cập nhật thành công kế tiếp sẽ dùng nhãn và dữ liệu công khai. Khi chưa tải dữ liệu GitHub về máy, bản xem trước dùng thông tin trong cấu hình.
 - Điền đường dẫn HTTPS vào `instagram` và `linkedin`. Khi để trống, các nút dẫn đến danh sách repo và mục Stars. Email sẽ hiển thị công khai trong mã liên kết. Xóa giá trị email nếu bạn muốn thay nút đó bằng Followers.
 - Chân dung dùng lưới [portrait.txt](portrait.txt) gồm 40 dòng. Ảnh gốc `profile/avatar.jpg` được Git bỏ qua. Khi thay ảnh, đổi `outline` thành `[]`, đặt `zoom` về 1 và `centerX`, `centerY` về 0.5. Dùng ảnh nền trơn, tăng zoom để cắt gần hơn, rồi chạy `npm run render`. Tệp `portrait.txt` mới giúp GitHub Actions vẽ lại ảnh mà không cần bản gốc.
 
