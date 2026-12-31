@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { here, loadData, readJSON, selectProjects } from './data.mjs';
 import { portrait } from './pixels.mjs';
 import { esc, validateSVG } from './svg.mjs';
@@ -35,11 +36,15 @@ function link(c, html) {
 await mkdir(here('cards/'), { recursive: true });
 const files = new Map();
 for (const c of rows.flat()) {
+  c.sources = {};
   for (const theme of ['dark', 'light']) {
     const path = `cards/${c.id}-${theme}.svg`;
     const svg = data.savedCards?.get(path) ?? (await c.render(theme));
     if (data.savedCards?.has(path)) validateSVG(svg);
     c.alt = svg.match(/<title>(.*?)<\/title>/s)[1];
+    // Give changed images a fresh URL even if the browser cached the previous card.
+    const version = createHash('sha256').update(svg).digest('hex').slice(0, 12);
+    c.sources[theme] = `./profile/${path}?v=${version}`;
     files.set(path, svg);
   }
 }
@@ -49,7 +54,7 @@ const readme = rows
     const items = row.map((c) =>
       link(
         c,
-        `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${c.id}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${c.id}-light.svg"><img src="./profile/cards/${c.id}-light.svg" width="${width}%" alt="${c.alt}"></picture>`,
+        `<picture><source media="(prefers-color-scheme: dark)" srcset="${c.sources.dark}"><source media="(prefers-color-scheme: light)" srcset="${c.sources.light}"><img src="${c.sources.light}" width="${width}%" alt="${c.alt}"></picture>`,
       ),
     );
     return '<p align="center">\n  ' + items.join('\n  ') + '\n</p>';

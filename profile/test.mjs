@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { collect, moreLanguages } from './fetch.mjs';
 import { percentages, streaks, here, loadData, readJSON, sampleData, selectProjects } from './data.mjs';
@@ -22,7 +23,7 @@ test('all images are valid, self-contained and linked to the correct theme', asy
   for (const [index, item] of projects.entries()) {
     assert.ok(
       readme.includes(
-        `<a href="${item.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${index + 1}-dark.svg"`,
+        `<a href="${item.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${index + 1}-dark.svg?v=`,
       ),
     );
   }
@@ -34,10 +35,40 @@ test('all images are valid, self-contained and linked to the correct theme', asy
     assert.match(xml, /data:font\/woff2;base64,d09GMg/);
     assert.doesNotMatch(xml.replace(/<style>.*?<\/style>/s, ''), /\b(?:NaN|undefined|Infinity)\b/);
     const theme = name.endsWith('-dark.svg') ? 'dark' : 'light';
-    assert.ok(readme.includes(`(prefers-color-scheme: ${theme})" srcset="./profile/cards/${name}"`));
+    const version = createHash('sha256').update(xml).digest('hex').slice(0, 12);
+    assert.ok(
+      readme.includes(`(prefers-color-scheme: ${theme})" srcset="./profile/cards/${name}?v=${version}"`),
+    );
     if (/^(stats|languages|streak)-/.test(name))
       assert.equal(xml.includes('Sample data'), Boolean(data.sample));
   }
+});
+
+test('header draws name and birth year as separate layers and keeps the school in accessible text', async () => {
+  const grid = computer('M');
+  const cfg = {
+    name: 'MINHSANG',
+    username: 'tester',
+    birthYear: 2005,
+    role: 'Trường Đại học Công nghệ Thành phố Hồ Chí Minh',
+    studyYears: '2023 - 2027',
+  };
+  const xml = await header('dark', cfg, { grid });
+  for (const [layer, label] of [
+    ['namePixels', cfg.name],
+    ['yearPixels', String(cfg.birthYear)],
+  ]) {
+    const pixels = xml.split(`<g class="${layer}">`)[1].split('</g>')[0];
+    const count = wordmark(label)
+      .flat()
+      .reduce((sum, row) => sum + row.toString(2).replaceAll('0', '').length, 0);
+    assert.equal((pixels.match(/<rect /g) || []).length, count);
+  }
+  assert.ok(xml.includes(cfg.role + ', ' + cfg.studyYears));
+  assert.match(xml, /\.yearPixels\{opacity:0\}/);
+  assert.match(xml, /@keyframes writeYear/);
+  const withoutYear = await header('light', { ...cfg, birthYear: null }, { grid });
+  assert.ok(!withoutYear.includes('yearPixels'));
 });
 
 test('automatic project cards use only owned public repos, prioritize pins and never duplicate entries', async () => {

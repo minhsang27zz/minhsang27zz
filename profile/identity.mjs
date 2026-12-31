@@ -5,11 +5,38 @@ import { anim, box, clampText, fit, glyph, group, logo, panel, square } from './
 const heart = '0110110/1111111/1111111/0111110/0011100/0001000';
 const branch = '0111001/0101001/0111011/0011100/0010000/0111000/0111000';
 
+// Both layers use one 12-second clock. With motion disabled only the name is visible.
+const sequence = `
+.yearPixels{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .namePixels .letter{animation-name:writeName}
+  .yearPixels{opacity:1}
+  .yearPixels .letter{animation-name:writeYear}
+  .show{animation-name:holdLabel}
+  .pop{animation-name:holdPortrait}
+}
+@keyframes writeName{
+  0%,44%,100%{opacity:0;transform:scale(.15)}
+  3%,40%{opacity:1;transform:scale(1)}
+  5%,14%{fill:var(--ink)}9%{fill:var(--glow)}
+}
+@keyframes writeYear{
+  0%,51%,88%,100%{opacity:0;transform:scale(.15)}
+  54%,84%{opacity:1;transform:scale(1)}
+  56%,65%{fill:var(--ink)}60%{fill:var(--glow)}
+}
+@keyframes holdLabel{0%,90%,100%{opacity:0}4%,87%{opacity:1}}
+@keyframes holdPortrait{
+  0%,90%,100%{opacity:0;transform:scale(.12)}
+  2%{opacity:1;transform:scale(1.12)}
+  4%,87%{opacity:1;transform:scale(1)}
+}
+`;
+
 export function header(theme, config, image) {
   const { p, text, svg } = panel(theme, 1280, 420);
-  const { name, username, role, location, tagline } = config;
+  const { name, username, role, birthYear, studyYears, location, tagline } = config;
   let art = '',
-    letters = '',
     texture = '',
     noise = '';
   const shades = theme === 'dark' ? p.photo : [...p.photo].reverse();
@@ -25,23 +52,40 @@ export function header(theme, config, image) {
       v ? anim('pop', x * 18 + y * 14) : '',
     );
   }
-  const glyphs = wordmark(name),
-    cols = glyphs.length * 6 - 1;
-  const size = Math.min(21, Math.floor(802 / (cols + 2)));
+  const glyphs = wordmark(name);
+  const year = birthYear ? wordmark(String(birthYear)) : [];
+  const size = Math.min(21, Math.floor(802 / (Math.max(glyphs.length, year.length) * 6 + 1)));
   const width = Math.floor(802 / size);
+  const left = (x) => 436 + x * size;
+  const top = (y) => 192 + size * (y - 5) - Math.floor(size / 2);
   for (let x = 0; x < width; x++)
     for (let y = 0; y < 11; y++) {
-      const col = x - Math.floor((width - cols) / 2);
-      const bit = col >= 0 && col % 6 < 5 && glyphs[Math.floor(col / 6)]?.[y - 2] & (16 >> (col % 6));
-      const a = 436 + x * size,
-        b = 192 + size * (y - 5) - Math.floor(size / 2);
+      const a = left(x),
+        b = top(y);
       const r = ((x + 81) * (y + 72) * 1723 + x * x * 37 + y * 11) % 101;
       texture += square(a, b, size - 2, r < 8 ? p.mid : p.q[0]);
       if (r < 55) noise += square(a, b, size - 2, p.q[1 + (r % 4)]);
-      if (bit) letters += square(a, b, size - 2, p.ink, anim('letter', 280 + x * 28 + y * 9));
     }
+
+  function pixelLayer(chars, layer, duration) {
+    const columns = chars.length * 6 - 1;
+    const start = Math.floor((width - columns) / 2);
+    let pixels = '';
+    chars.forEach((symbol, index) =>
+      symbol.forEach((bits, y) => {
+        for (let dx = 0; dx < 5; dx++) {
+          if (!(bits & (16 >> dx))) continue;
+          const x = 6 * index + dx;
+          const delay = 180 + (duration * x) / columns + y * 9;
+          pixels += square(left(start + x), top(2 + y), size - 2, p.ink, anim('letter', delay));
+        }
+      }),
+    );
+    return `<g class="${layer}">${pixels}</g>`;
+  }
   const handle = '@' + username;
-  let body = art + texture + group(noise, 'graph', 0) + letters;
+  let body = art + texture + group(noise, 'graph', 0) + pixelLayer(glyphs, 'namePixels', 1150);
+  if (year.length) body += pixelLayer(year, 'yearPixels', 850);
   body += group(
     logo('GitHub', 438, 45, 36, p.text) + text(492, 73, handle, fit(28, handle, 520)),
     'show',
@@ -49,7 +93,7 @@ export function header(theme, config, image) {
   );
   for (let k = 0; k < 3; k++) body += glyph(heart, 1090 + 52 * k, 48, 5, p.q[4 - k], 450 + k * 130);
   const first = role || tagline;
-  const y = location ? 329 : 348;
+  const y = location || studyYears ? 326 : 348;
   body += group(
     text(437, y, '>', 29, p.ink) +
       text(473, y, first, fit(28, first, 735)) +
@@ -57,13 +101,26 @@ export function header(theme, config, image) {
     'show',
     980,
   );
+  if (studyYears)
+    body += group(
+      glyph('0100010/1111111/1000001/1111111/1010101/1000001/1111111', 437, 352, 4, p.ink) +
+        text(477, 375, studyYears, 26, p.dim),
+      'show',
+      1100,
+    );
   if (location)
     body += group(
-      glyph('01110/10001/10101/10001/01010/00100', 437, 352, 4, p.dim) + text(473, 374, location, 24, p.dim),
+      glyph('01110/10001/10101/10001/01010/00100', studyYears ? 700 : 437, 352, 4, p.dim) +
+        text(studyYears ? 736 : 473, 374, location, fit(24, location, studyYears ? 500 : 750), p.dim),
       'show',
       1180,
     );
-  return svg([name, handle, first, location].filter(Boolean).join(' · '), body);
+  const education = [first, studyYears].filter(Boolean).join(', ');
+  return svg(
+    [name, handle, birthYear, education, location].filter(Boolean).join(' · '),
+    body,
+    year.length ? sequence : '',
+  );
 }
 
 export function about(theme, config) {
@@ -165,11 +222,13 @@ export function project(theme, item) {
   const languageColor =
     language === 'Python'
       ? '#4389BE'
-      : language === 'JavaScript'
-        ? theme === 'dark'
-          ? '#F7DF70'
-          : '#BC890E'
-        : p.ink;
+      : language === 'TypeScript'
+        ? '#3178C6'
+        : language === 'JavaScript'
+          ? theme === 'dark'
+            ? '#F7DF70'
+            : '#BC890E'
+          : p.ink;
   if (language)
     body += group(
       `<circle cx="44" cy="232" r="9" fill="${languageColor}"/>` +
@@ -178,7 +237,10 @@ export function project(theme, item) {
       770,
     );
   let right = 595;
-  const maxTag = Math.floor((354 / Math.max(1, tags.length) - 32) / 11.5);
+  // Share the space among tags before truncating longer tool names.
+  const budget = Math.floor((354 - 22 * tags.length - 10 * Math.max(0, tags.length - 1)) / 11.5);
+  let maxTag = budget;
+  while (maxTag > 1 && tags.reduce((n, tag) => n + Math.min(tag.length, maxTag), 0) > budget) maxTag--;
   [...tags].reverse().forEach((tag, i) => {
     const label = clampText(tag, maxTag),
       width = label.length * 11.5 + 22;

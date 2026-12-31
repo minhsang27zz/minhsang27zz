@@ -1,7 +1,8 @@
 {
   "username": "minhsang27zz",
   "name": "MINHSANG",
-  "role": "Final-year student at HUTECH",
+  "role": "Trường Đại học Công nghệ Thành phố Hồ Chí Minh",
+  "studyYears": "2023 - 2027",
   "birthYear": 2005,
   "location": "",
   "tagline": "Building this profile with Node.js and SVG",
@@ -32,13 +33,11 @@
       "tags": ["BMTT", "HUTECH"]
     },
     {
-      "kind": "team",
-      "name": "Nhom9_QuanLyDuAnCongNgheThongTin",
-      "displayName": "AUTO360 · Team 9",
-      "url": "https://github.com/pl1182005-glitch/Nhom9_QuanLyDuAnCongNgheThongTin",
-      "description": "Our team defined the project scope, broke down tasks and estimated costs.",
-      "format": "DOCX / CSV",
-      "tags": ["Scope", "WBS", "Budget"]
+      "name": "AUTO_360",
+      "url": "https://github.com/minhsang27zz/AUTO_360",
+      "description": "Explore a 3D showroom, customize cars and browse models on Android.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Three.js", "Kotlin"]
     },
     {
       "name": "Sports_Booking",

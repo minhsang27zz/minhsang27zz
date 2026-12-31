@@ -107,18 +107,25 @@ const faces = new Map();
 async function embeddedFont(text) {
   const chars = [...new Set(text)].sort().join('');
   if (faces.has(chars)) return faces.get(chars);
-  const subsets = ['latin'];
-  if (/[^\x00-\xff]/u.test(chars)) {
-    if (/[\u0100-\u1eff]/u.test(chars)) subsets.push('vietnamese', 'latin-ext');
-    if (/[\u2190-\u2bff]/u.test(chars)) subsets.push('extra');
+  const subsets = new Map();
+  for (const char of chars) {
+    const set = /[ĂăĐđĨĩŨũƠơƯư\u1ea0-\u1ef9]/u.test(char)
+      ? 'vietnamese'
+      : /[\u0100-\u1eff]/u.test(char)
+        ? 'latin-ext'
+        : /[\u2190-\u2bff]/u.test(char)
+          ? 'extra'
+          : 'latin';
+    subsets.set(set, (subsets.get(set) || '') + char);
   }
   let css = '';
-  for (const subset of subsets) {
+  for (const [subset, glyphs] of subsets) {
     const src = await readFile(
       here(`../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-${subset}-600-normal.woff2`),
     );
-    const data = await subsetFont(src, chars, { targetFormat: 'woff2' });
-    const range = subset === 'latin' ? '' : 'unicode-range:U+0100-1EFF,U+2190-2BFF;';
+    const data = await subsetFont(src, glyphs, { targetFormat: 'woff2' });
+    const codes = [...glyphs].map((c) => 'U+' + c.codePointAt(0).toString(16)).join(',');
+    const range = subsets.size === 1 ? '' : `unicode-range:${codes};`;
     css += `@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,${data.toString('base64')}) format('woff2');${range}}`;
   }
   faces.set(chars, css);
@@ -158,8 +165,8 @@ export function panel(theme, w, h) {
       (sample ? text(w - 36, 61, 'Sample data', 19, p.dim, 'end') : '')
     );
   }
-  async function svg(alt, body) {
-    const style = `${await embeddedFont(chars)}svg{--ink:${p.ink};--glow:${p.glow}}text{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-ligatures:none}${motion}`;
+  async function svg(alt, body, extraCSS = '') {
+    const style = `${await embeddedFont(chars)}svg{--ink:${p.ink};--glow:${p.glow}}text{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-ligatures:none}${motion}${extraCSS}`;
     const xml = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">
 <title>${esc(alt)}</title>
 <style>${style}</style>
