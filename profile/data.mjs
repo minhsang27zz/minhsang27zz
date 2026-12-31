@@ -5,6 +5,32 @@ export const readJSON = async (path) => JSON.parse(await readFile(here(path), 'u
 export const iso = (date) => date.toISOString().slice(0, 10);
 export const shift = (date, days) => iso(new Date(Date.parse(date) + days * 86400000));
 
+// The public OWNER query decides eligibility. Config supplies preferred copy and ordering.
+export function selectProjects(config, data) {
+  const owner = config.username.toLowerCase();
+  const available = new Map();
+  for (const project of data.projects ?? config.projects) {
+    const name = project.name.toLowerCase();
+    if (!/^[a-z0-9_.-]+$/.test(name) || name === '.' || name === '..') continue;
+    if (project.url.toLowerCase() !== `https://github.com/${owner}/${name}`) continue;
+    available.set(name, project);
+  }
+  const selected = [];
+  for (const pinned of config.projects) {
+    const key = pinned.name.toLowerCase();
+    const repo = available.get(key);
+    if (!repo) continue;
+    selected.push({
+      ...repo,
+      description: pinned.description || repo.description,
+      tags: pinned.tags ?? repo.tags,
+    });
+    available.delete(key);
+  }
+  const recent = [...available.values()].sort((a, b) => (b.pushedAt || '').localeCompare(a.pushedAt || ''));
+  return [...selected, ...recent].slice(0, 4);
+}
+
 // A fixed example year keeps repeat builds byte-identical when no API data is available.
 export function sampleData() {
   let state = 27;
@@ -32,6 +58,24 @@ export async function loadData(username) {
     const data = await readJSON('data/github.json');
     if (data.username !== username) throw Error('Re-run npm run fetch for the configured username.');
     return data;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  // A checkout contains the last published images but not the ignored API cache.
+  // Keep those real charts during local edits when the owner hasn't changed.
+  try {
+    const header = await readFile(here('cards/header-dark.svg'), 'utf8');
+    if (!header.includes(`@${username} ·`)) return sampleData();
+    const savedCards = new Map();
+    for (const id of ['stats', 'languages', 'streak']) {
+      for (const theme of ['dark', 'light']) {
+        const path = `cards/${id}-${theme}.svg`;
+        const xml = await readFile(here(path), 'utf8');
+        if (xml.includes('Sample data')) return sampleData();
+        savedCards.set(path, xml);
+      }
+    }
+    return { savedCards };
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
     return sampleData();

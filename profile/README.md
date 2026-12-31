@@ -17,13 +17,13 @@ Mở [trang xem trước](http://127.0.0.1:4173/) rồi chọn **Tối**, **Sán
 
 - Tên pixel nhận tối đa 8 chữ cái hoặc chữ số. Tên tiếng Việt được bỏ dấu trên lưới. Khi `role` trống, phần đầu dùng `tagline`. Khi `location` trống, dòng địa điểm được ẩn.
 - `about` xếp từ mới đến cũ. Mã ngắn được tạo từ từng dòng giới thiệu. Các mã này chỉ dùng cho hiệu ứng nhật ký Git.
-- `stack` nhận tối đa 16 tên. `projects` chứa bốn mục, mỗi mục có hai hoặc ba thẻ. Bỏ `"library": true` khi thay thư viện bằng repo của bạn.
+- `stack` nhận tối đa 16 tên. Trong `projects`, xếp các repo ưu tiên theo thứ tự bạn muốn. GitHub Actions chỉ chọn repo công khai của tài khoản, bỏ qua fork và điền chỗ trống bằng các repo được push gần nhất. Tối đa bốn dự án được hiển thị. Khi chưa có dữ liệu API trên máy, bản xem trước dùng danh sách trong cấu hình.
 - Điền đường dẫn HTTPS vào `instagram` và `linkedin`. Khi để trống, các nút dẫn đến danh sách repo và mục Stars. Email sẽ hiển thị công khai trong mã liên kết. Xóa giá trị email nếu bạn muốn thay nút đó bằng Followers.
 - Chân dung dùng lưới [portrait.txt](portrait.txt) gồm 40 dòng. Ảnh gốc `profile/avatar.jpg` được Git bỏ qua. Khi thay ảnh, đổi `outline` thành `[]`, đặt `zoom` về 1 và `centerX`, `centerY` về 0.5. Dùng ảnh nền trơn, tăng zoom để cắt gần hơn, rồi chạy `npm run render`. Tệp `portrait.txt` mới giúp GitHub Actions vẽ lại ảnh mà không cần bản gốc.
 
 ## Thống kê
 
-Chạy `npm run fetch` trước khi dựng nếu đã đặt biến môi trường `GITHUB_TOKEN`. Khi thiếu token, chương trình giữ dữ liệu đã tải trong `profile/data/`. Khi chưa có dữ liệu, ba thẻ có nhãn **Sample data** dùng số minh họa. Không ghi token vào cấu hình.
+Chạy `npm run fetch` trước khi dựng nếu đã đặt biến môi trường `GITHUB_TOKEN`. Khi thiếu token, chương trình dùng dữ liệu trong `profile/data/` hoặc giữ các biểu đồ đã xuất bản của cùng tài khoản. Khi chưa có cả hai, ba thẻ có nhãn **Sample data** dùng số minh họa. Không ghi token vào cấu hình.
 
 Sau lần push đầu tiên, xem **Actions → Profile cards**. Workflow dùng token có sẵn của GitHub, chạy hằng ngày lúc 01:17 UTC, khi cập nhật mã nguồn trên main hoặc khi chọn **Run workflow**. Workflow chỉ commit khi README hoặc SVG thay đổi.
 

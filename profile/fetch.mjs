@@ -12,7 +12,9 @@ export const profileQuery = `query Profile($login: String!, $after: String, $fir
     }
     repositories(first: 50, after: $after, ownerAffiliations: [OWNER], privacy: PUBLIC, orderBy: {field: NAME, direction: ASC}) {
       nodes {
-        id isFork stargazerCount
+        id name url description pushedAt isFork stargazerCount
+        primaryLanguage { name }
+        repositoryTopics(first: 3) { nodes { topic { name } } }
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) { ${languageFields} }
       }
       pageInfo {endCursor hasNextPage}
@@ -46,7 +48,7 @@ export async function collect(username, run = graphql, now = new Date()) {
   const today = iso(now),
     start = shift(today, -364);
   const variables = { login: username, from: start + 'T00:00:00Z', to: now.toISOString() };
-  const result = { username, days: [], stars: 0, repos: 0, languages: Object.create(null) };
+  const result = { username, days: [], stars: 0, repos: 0, languages: Object.create(null), projects: [] };
   let after = null;
   do {
     const { user } = await run(profileQuery, { ...variables, after, first: !after });
@@ -72,6 +74,14 @@ export async function collect(username, run = graphql, now = new Date()) {
       result.stars += repo.stargazerCount;
       result.repos++;
       if (repo.isFork) continue;
+      result.projects.push({
+        name: repo.name,
+        url: repo.url,
+        description: repo.description || '',
+        language: repo.primaryLanguage?.name || '',
+        tags: repo.repositoryTopics.nodes.map(({ topic }) => topic.name),
+        pushedAt: repo.pushedAt || '',
+      });
       let page = repo.languages;
       while (page) {
         for (const { node, size } of page.edges)

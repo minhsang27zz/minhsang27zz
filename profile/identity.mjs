@@ -123,9 +123,9 @@ export function stack(theme, config) {
   return svg('Tools: ' + stack.join(', '), body);
 }
 
-export function projectHeading(theme, projects) {
+export function projectHeading(theme) {
   const { p, text, heading, svg } = panel(theme, 1280, 102);
-  const label = projects.some((p) => p.library) ? 'Projects & libraries' : 'Projects';
+  const label = 'Projects';
   return svg(
     label,
     heading(label, '1110000/1001111/1111111/1000001/1000001/1000001/1111111') +
@@ -134,18 +134,24 @@ export function projectHeading(theme, projects) {
 }
 
 export function project(theme, item) {
-  const { name, description, language, tags, library } = item;
+  const { name, description, language, tags } = item;
   const { p, text, svg } = panel(theme, 630, 278);
-  const title = library ? 'Library' : 'My repo';
+  const title = 'My repo';
+  const displayName = clampText(name, 36);
   let body = glyph('111111/100001/101101/101101/100001/111111/010010', 35, 34, 4, p.ink);
-  body += group(text(75, 56, title, 20, p.dim) + text(35, 108, name, fit(32, name, 550)), 'show', 180);
+  body += group(
+    text(75, 56, title, 20, p.dim) + text(35, 108, displayName, fit(32, displayName, 550)),
+    'show',
+    180,
+  );
   body += glyph('011111/000011/000101/001001/010001/100000', 567, 34, 5, p.ink, 460);
+  const summary = description.trim().replace(/\s+/g, ' ') || item.url.slice(8);
   const lines = [''];
-  for (const word of description.split(/\s+/)) {
+  for (const word of summary.split(' ')) {
     if (lines.at(-1).length + word.length > 39) lines.push('');
     lines[lines.length - 1] = (lines.at(-1) + ' ' + word).trim();
   }
-  const rows = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines;
+  const rows = [lines[0], clampText(lines.slice(1).join(' '), 42)].filter(Boolean);
   rows.forEach(
     (l, i) => (body += group(text(35, 151 + i * 30, l, fit(23, l, 555), p.dim), 'show', 420 + i * 140)),
   );
@@ -157,14 +163,15 @@ export function project(theme, item) {
           ? '#F7DF70'
           : '#BC890E'
         : p.ink;
-  body += group(
-    `<circle cx="44" cy="232" r="9" fill="${languageColor}"/>` +
-      text(64, 239, language, fit(21, language, 168)),
-    'show',
-    770,
-  );
+  if (language)
+    body += group(
+      `<circle cx="44" cy="232" r="9" fill="${languageColor}"/>` +
+        text(64, 239, language, fit(21, language, 168)),
+      'show',
+      770,
+    );
   let right = 595;
-  const maxTag = Math.floor((354 / tags.length - 32) / 11.5);
+  const maxTag = Math.floor((354 / Math.max(1, tags.length) - 32) / 11.5);
   [...tags].reverse().forEach((tag, i) => {
     const label = clampText(tag, maxTag),
       width = label.length * 11.5 + 22;
@@ -176,7 +183,10 @@ export function project(theme, item) {
     );
     right -= 10;
   });
-  return svg(`${title} · ${name}. ${description} ${language}. ${tags.join(', ')}`, body);
+  return svg(
+    [`${title} · ${name}.`, summary, language && language + '.', tags.join(', ')].filter(Boolean).join(' '),
+    body,
+  );
 }
 
 // Keep all four buttons useful without guessing someone's email or social handles.

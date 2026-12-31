@@ -2,21 +2,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { collect, moreLanguages } from './fetch.mjs';
-import { percentages, streaks, here, loadData, readJSON, sampleData } from './data.mjs';
-import { contacts, header } from './identity.mjs';
+import { percentages, streaks, here, loadData, readJSON, sampleData, selectProjects } from './data.mjs';
+import { contacts, header, project } from './identity.mjs';
 import { computer, wordmark } from './pixels.mjs';
 import { validateSVG } from './svg.mjs';
 import { languages, stats, streak } from './metrics.mjs';
 
-test('all 32 images are valid, self-contained and linked to the correct theme', async () => {
+test('all images are valid, self-contained and linked to the correct theme', async () => {
   const config = await readJSON('config.json');
   const data = await loadData(config.username);
   const names = (await readdir(here('cards'))).filter((s) => s.endsWith('.svg'));
   const readme = await readFile(here('../README.md'), 'utf8');
-  assert.equal(names.length, 32);
-  assert.equal((readme.match(/<picture>/g) || []).length, 16);
-  assert.equal((readme.match(/<a href=/g) || []).length, 8);
-  assert.equal((readme.match(/<img [^>]*alt="[^"]+"/g) || []).length, 16);
+  const projects = selectProjects(config, data);
+  const count = 11 + (projects.length ? 1 : 0) + projects.length;
+  assert.equal(names.length, count * 2);
+  assert.equal((readme.match(/<picture>/g) || []).length, count);
+  assert.equal((readme.match(/<a href=/g) || []).length, projects.length + 4);
+  assert.equal((readme.match(/<img [^>]*alt="[^"]+"/g) || []).length, count);
+  for (const [index, item] of projects.entries()) {
+    assert.ok(
+      readme.includes(
+        `<a href="${item.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${index + 1}-dark.svg"`,
+      ),
+    );
+  }
   for (const name of names) {
     const xml = await readFile(here('cards/' + name), 'utf8');
     validateSVG(xml);
@@ -29,6 +38,27 @@ test('all 32 images are valid, self-contained and linked to the correct theme', 
     if (/^(stats|languages|streak)-/.test(name))
       assert.equal(xml.includes('Sample data'), Boolean(data.sample));
   }
+});
+
+test('project cards use only owned public repos, prioritize pins and never duplicate entries', async () => {
+  const repo = (name, date = '') => ({
+    name,
+    url: 'https://github.com/me/' + name,
+    pushedAt: date,
+    description: '',
+    language: '',
+    tags: [],
+  });
+  const cfg = { username: 'me', projects: [repo('pinned'), repo('missing')] };
+  const external = { ...repo('external'), url: 'https://github.com/other/external' };
+  const items = [repo('old'), repo('pinned'), repo('old'), repo('new', '2026-05-01'), external];
+  assert.deepEqual(selectProjects(cfg, { projects: [] }), []);
+  assert.deepEqual(
+    selectProjects(cfg, { projects: items }).map((p) => p.name),
+    ['pinned', 'new', 'old'],
+  );
+  assert.equal(selectProjects(cfg, { projects: [...items, repo('a'), repo('b')] }).length, 4);
+  validateSVG(await project('dark', repo('empty')));
 });
 
 test('GitHub pagination, public activity, stars, forks and language sizes', async () => {
@@ -47,7 +77,14 @@ test('GitHub pagination, public activity, stars, forks and language sizes', asyn
             repositories: {
               nodes: [
                 { isFork: true, stargazerCount: 2 },
-                { isFork: false, stargazerCount: 1, languages: page('JS', 5) },
+                {
+                  name: 'second',
+                  url: 'https://github.com/tester/second',
+                  repositoryTopics: { nodes: [] },
+                  isFork: false,
+                  stargazerCount: 1,
+                  languages: page('JS', 5),
+                },
               ],
               pageInfo: end,
             },
@@ -71,7 +108,17 @@ test('GitHub pagination, public activity, stars, forks and language sizes', asyn
             },
           },
           repositories: {
-            nodes: [{ id: 'A', isFork: false, stargazerCount: 1, languages: page('JS', 8, next) }],
+            nodes: [
+              {
+                id: 'A',
+                name: 'first',
+                url: 'https://github.com/tester/first',
+                repositoryTopics: { nodes: [{ topic: { name: 'web' } }] },
+                isFork: false,
+                stargazerCount: 1,
+                languages: page('JS', 8, next),
+              },
+            ],
             pageInfo: next,
           },
         },
@@ -86,6 +133,11 @@ test('GitHub pagination, public activity, stars, forks and language sizes', asyn
   assert.deepEqual({ ...data.languages }, { JS: 13, CSS: 1 });
   assert.equal(data.stars, 4);
   assert.equal(data.repos, 3);
+  assert.deepEqual(
+    data.projects.map((p) => p.name),
+    ['first', 'second'],
+  );
+  assert.deepEqual(data.projects[0].tags, ['web']);
   assert.equal(data.followers, 2);
   assert.deepEqual(data.days, [{ date: '2026-05-03', count: 6, level: 3 }]);
   for (const fn of [stats, languages, streak]) assert.ok(!(await fn('dark', data)).includes('Sample data'));

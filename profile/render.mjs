@@ -1,25 +1,28 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { here, loadData, readJSON } from './data.mjs';
+import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
+import { here, loadData, readJSON, selectProjects } from './data.mjs';
 import { portrait } from './pixels.mjs';
-import { esc } from './svg.mjs';
+import { esc, validateSVG } from './svg.mjs';
 import { header, about, stack, project, projectHeading, contacts, button, footer } from './identity.mjs';
 import { stats, languages, streak } from './metrics.mjs';
 
 const config = await readJSON('config.json');
-if (config.projects.length !== 4) throw Error('Choose four project cards in config.json.');
 const data = await loadData(config.username),
   image = await portrait(config);
+const projects = selectProjects(config, data);
 const card = (id, draw, arg, url = null) => ({ id, url, render: (theme) => draw(theme, arg) });
+const projectRows = [];
+if (projects.length) projectRows.push([card('projects', projectHeading)]);
+for (let i = 0; i < projects.length; i += 2) {
+  projectRows.push(projects.slice(i, i + 2).map((p, j) => card('project-' + (i + j + 1), project, p, p.url)));
+}
+const rowWidth = (row) => (row[0].id.startsWith('project-') ? 49 : { 1: 100, 2: 49, 4: 23 }[row.length]);
 const rows = [
   [card('header', (theme) => header(theme, config, image))],
   [card('about', about, config)],
   [card('stack', stack, config)],
   [card('stats', stats, data), card('languages', languages, data)],
   [card('streak', streak, data)],
-  [card('projects', projectHeading, config.projects)],
-  ...[0, 2].map((i) =>
-    config.projects.slice(i, i + 2).map((p, j) => card('project-' + (i + j + 1), project, p, p.url)),
-  ),
+  ...projectRows,
   contacts(config).map(([label, url], i) => card('link-' + (i + 1), button, label, url)),
   [card('footer', footer)],
 ];
@@ -33,14 +36,16 @@ await mkdir(here('cards/'), { recursive: true });
 const files = new Map();
 for (const c of rows.flat()) {
   for (const theme of ['dark', 'light']) {
-    const svg = await c.render(theme);
+    const path = `cards/${c.id}-${theme}.svg`;
+    const svg = data.savedCards?.get(path) ?? (await c.render(theme));
+    if (data.savedCards?.has(path)) validateSVG(svg);
     c.alt = svg.match(/<title>(.*?)<\/title>/s)[1];
-    files.set(`cards/${c.id}-${theme}.svg`, svg);
+    files.set(path, svg);
   }
 }
 const readme = rows
   .map((row) => {
-    const width = { 1: 100, 2: 49, 4: 23 }[row.length];
+    const width = rowWidth(row);
     const items = row.map((c) =>
       link(
         c,
@@ -60,7 +65,7 @@ files.set(
 const section = (
   theme,
 ) => `<section class="${theme}" aria-label="${theme === 'dark' ? 'Giao diện tối' : 'Giao diện sáng'}"><div class="readme">
-${rows.map((row) => `<div class="row n${row.length}">${row.map((c) => link(c, `<img src="cards/${c.id}-${theme}.svg" alt="${c.alt}">`)).join('')}</div>`).join('\n')}
+${rows.map((row) => `<div class="row n${rowWidth(row) === 49 ? 2 : row.length}">${row.map((c) => link(c, `<img src="cards/${c.id}-${theme}.svg" alt="${c.alt}">`)).join('')}</div>`).join('\n')}
 </div></section>`;
 const template = await readFile(here('template.html'), 'utf8');
 files.set(
@@ -70,6 +75,16 @@ files.set(
     .replace('{{sections}}', () => section('dark') + section('light')),
 );
 for (const [path, contents] of files) await writeFile(here(path), contents);
+// Remove only obsolete generated project slots when the public list shrinks.
+for (const id of ['projects', 'project-1', 'project-2', 'project-3', 'project-4']) {
+  for (const theme of ['light', 'dark']) {
+    const path = `cards/${id}-${theme}.svg`;
+    if (!files.has(path))
+      await unlink(here(path)).catch((error) => {
+        if (error.code !== 'ENOENT') throw error;
+      });
+  }
+}
 console.log(
   `Validated ${files.size - 2} SVGs. Wrote README.md and profile/preview.html. ${image.fallback ? 'Using monogram.' : 'Using portrait.'} ${data.sample ? 'Sample data.' : 'Public GitHub data.'}`,
 );

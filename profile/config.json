@@ -30,22 +30,6 @@
       "description": "My Python work for BMTT at HUTECH.",
       "language": "Python",
       "tags": ["BMTT", "HUTECH"]
-    },
-    {
-      "name": "lovell/sharp",
-      "url": "https://github.com/lovell/sharp",
-      "description": "Resizes a photo to a grid of 40 by 40 pixels.",
-      "language": "JavaScript",
-      "tags": ["Images", "Node.js"],
-      "library": true
-    },
-    {
-      "name": "simple-icons/simple-icons",
-      "url": "https://github.com/simple-icons/simple-icons",
-      "description": "Provides the vector logos in the tool tiles.",
-      "language": "JavaScript",
-      "tags": ["Icons", "Logos"],
-      "library": true
     }
   ],
   "links": {

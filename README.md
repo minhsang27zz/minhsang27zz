@@ -22,17 +22,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-light.svg" width="100%" alt="Projects &amp; libraries"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-light.svg"><img src="./profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/minhsang27zz/minhsang27zz"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img src="./profile/cards/project-1-light.svg" width="49%" alt="My repo · minhsang27zz. My GitHub profile, drawn with animated SVG tiles. JavaScript. SVG, Node.js, Actions"></picture></a>
   <a href="https://github.com/minhsang27zz/bmtt-hutech-1903"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img src="./profile/cards/project-2-light.svg" width="49%" alt="My repo · bmtt-hutech-1903. My Python work for BMTT at HUTECH. Python. BMTT, HUTECH"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/lovell/sharp"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img src="./profile/cards/project-3-light.svg" width="49%" alt="Library · lovell/sharp. Resizes a photo to a grid of 40 by 40 pixels. JavaScript. Images, Node.js"></picture></a>
-  <a href="https://github.com/simple-icons/simple-icons"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img src="./profile/cards/project-4-light.svg" width="49%" alt="Library · simple-icons/simple-icons. Provides the vector logos in the tool tiles. JavaScript. Icons, Logos"></picture></a>
 </p>
 
 <p align="center">
